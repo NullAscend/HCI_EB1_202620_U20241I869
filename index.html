@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo — Ruta para Estudiantes y Recién Egresados</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand" aria-label="Conecta Empleo - Inicio">
+          <span class="brand-mark" aria-hidden="true">CE</span>
+          <span class="brand-name">Conecta Empleo</span>
+        </a>
+        <nav aria-label="Perfiles de la plataforma" class="segment-nav">
+          <ul class="nav-list">
+            <li><a href="index.html" class="nav-link active" aria-current="page">Estudiantes</a></li>
+            <li><a href="profesionales.html" class="nav-link">Profesionales</a></li>
+            <li><a href="accesible.html" class="nav-link">Vista Accesible</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <nav aria-label="Secciones de mi espacio" class="section-nav">
+        <ul class="nav-list">
+          <li><a href="#inicio" class="nav-link">Inicio</a></li>
+          <li><a href="#mi-ruta" class="nav-link">Mi ruta</a></li>
+          <li><a href="#guardados" class="nav-link">Guardados</a></li>
+          <li><a href="#perfil" class="nav-link">Perfil</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container main-content">
+    <section id="inicio" class="welcome-banner" aria-labelledby="saludo-usuario">
+      <div>
+        <p class="eyebrow">Estudiantes universitarios y recién egresados</p>
+        <h1 id="saludo-usuario">Hola, Camila. Esta es tu ruta de la semana</h1>
+        <p class="welcome-subtitle">
+          Tú tienes el control: revisa las sugerencias, decide qué sumar a tu plan y postula sin repetir pasos.
+        </p>
+      </div>
+      <div class="status-pill" aria-label="Estado de perfil">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Perfil listo para postular</span>
+      </div>
+    </section>
+
+    <div class="dashboard-grid">
+      <!-- Columna izquierda: Tu ruta de competencias -->
+      <section id="mi-ruta" class="card-section" aria-labelledby="titulo-ruta">
+        <div class="section-header">
+          <div>
+            <h2 id="titulo-ruta">Tu ruta de competencias</h2>
+            <p class="section-desc">Elige tus áreas de interés. Nada se agrega sin tu aprobación.</p>
+          </div>
+          <span class="ai-badge" title="Recomendaciones transparentes bajo tu control">
+            Sugerido por IA
+          </span>
+        </div>
+
+        <fieldset class="interests-fieldset">
+          <legend class="fieldset-legend">Filtra sugerencias según tus intereses:</legend>
+          <div class="checkbox-group">
+            <label class="checkbox-chip" for="interes-datos">
+              <input type="checkbox" id="interes-datos" name="intereses" value="Datos" checked>
+              <span>Datos</span>
+            </label>
+            <label class="checkbox-chip" for="interes-marketing">
+              <input type="checkbox" id="interes-marketing" name="intereses" value="Marketing" checked>
+              <span>Marketing</span>
+            </label>
+            <label class="checkbox-chip" for="interes-desarrollo">
+              <input type="checkbox" id="interes-desarrollo" name="intereses" value="Desarrollo" checked>
+              <span>Desarrollo</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="undo-banner" class="undo-banner" role="status" aria-live="polite" hidden>
+          <span id="undo-message">Curso descartado de tus sugerencias.</span>
+          <button type="button" id="btn-undo" class="btn-secondary btn-sm">Deshacer</button>
+        </div>
+
+        <div id="lista-cursos" class="courses-list">
+          <!-- Curso 1 -->
+          <article class="course-card" data-course-id="curso-1" data-category="Datos">
+            <div class="course-top">
+              <span class="tag-category">Datos</span>
+              <span class="course-duration">Duración: 4 semanas (6 h)</span>
+            </div>
+            <h3>Fundamentos de Análisis de Datos con SQL y Excel</h3>
+
+            <div class="progress-wrapper">
+              <div class="progress-label">
+                <span>Avance actual</span>
+                <span class="progress-value" id="prog-text-curso-1">35%</span>
+              </div>
+              <progress id="prog-curso-1" value="35" max="100" aria-label="Avance del curso Fundamentos de Análisis de Datos: 35%">35%</progress>
+            </div>
+
+            <div class="explain-block">
+              <button
+                type="button"
+                class="btn-link explain-toggle"
+                aria-expanded="false"
+                aria-controls="motivo-curso-1"
+              >
+                ¿Por qué me lo sugieren?
+              </button>
+              <p id="motivo-curso-1" class="explain-text" hidden>
+                <strong>Motivo de la IA:</strong> Marcaste interés en <em>Datos</em> y 2 de tus ofertas guardadas piden consultas SQL básicas para prácticas preprofesionales.
+              </p>
+            </div>
+
+            <div class="card-actions">
+              <button type="button" class="btn-secondary btn-add-route" data-course="curso-1">
+                Agregar a mi ruta
+              </button>
+              <button type="button" class="btn-ghost btn-discard" data-course="curso-1">
+                Descartar
+              </button>
+            </div>
+          </article>
+
+          <!-- Curso 2 -->
+          <article class="course-card" data-course-id="curso-2" data-category="Desarrollo">
+            <div class="course-top">
+              <span class="tag-category">Desarrollo</span>
+              <span class="course-duration">Duración: 3 semanas (5 h)</span>
+            </div>
+            <h3>Control de Versiones con Git y Trabajo Colaborativo</h3>
+
+            <div class="progress-wrapper">
+              <div class="progress-label">
+                <span>Avance actual</span>
+                <span class="progress-value" id="prog-text-curso-2">0%</span>
+              </div>
+              <progress id="prog-curso-2" value="0" max="100" aria-label="Avance del curso Control de Versiones con Git: 0%">0%</progress>
+            </div>
+
+            <div class="explain-block">
+              <button
+                type="button"
+                class="btn-link explain-toggle"
+                aria-expanded="false"
+                aria-controls="motivo-curso-2"
+              >
+                ¿Por qué me lo sugieren?
+              </button>
+              <p id="motivo-curso-2" class="explain-text" hidden>
+                <strong>Motivo de la IA:</strong> Tienes activo el interés en <em>Desarrollo</em> y es el requisito técnico más frecuente en vacantes junior sin experiencia previa.
+              </p>
+            </div>
+
+            <div class="card-actions">
+              <button type="button" class="btn-secondary btn-add-route" data-course="curso-2">
+                Agregar a mi ruta
+              </button>
+              <button type="button" class="btn-ghost btn-discard" data-course="curso-2">
+                Descartar
+              </button>
+            </div>
+          </article>
+
+          <!-- Curso 3 (oculto por defecto hasta que se filtre por Marketing o para mantener 2 sugerencias visibles iniciales) -->
+          <article class="course-card" data-course-id="curso-3" data-category="Marketing" hidden>
+            <div class="course-top">
+              <span class="tag-category">Marketing</span>
+              <span class="course-duration">Duración: 2 semanas (4 h)</span>
+            </div>
+            <h3>Analítica Digital y Métricas de Campaña</h3>
+
+            <div class="progress-wrapper">
+              <div class="progress-label">
+                <span>Avance actual</span>
+                <span class="progress-value" id="prog-text-curso-3">20%</span>
+              </div>
+              <progress id="prog-curso-3" value="20" max="100" aria-label="Avance del curso Analítica Digital: 20%">20%</progress>
+            </div>
+
+            <div class="explain-block">
+              <button
+                type="button"
+                class="btn-link explain-toggle"
+                aria-expanded="false"
+                aria-controls="motivo-curso-3"
+              >
+                ¿Por qué me lo sugieren?
+              </button>
+              <p id="motivo-curso-3" class="explain-text" hidden>
+                <strong>Motivo de la IA:</strong> Seleccionaste <em>Marketing</em> y complementa tu perfil analítico para roles de Growth Junior.
+              </p>
+            </div>
+
+            <div class="card-actions">
+              <button type="button" class="btn-secondary btn-add-route" data-course="curso-3">
+                Agregar a mi ruta
+              </button>
+              <button type="button" class="btn-ghost btn-discard" data-course="curso-3">
+                Descartar
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <p id="empty-courses-msg" class="empty-state" hidden>
+          No hay cursos visibles con los intereses marcados. Activa al menos una casilla o pulsa Deshacer.
+        </p>
+      </section>
+
+      <!-- Columna derecha: Oportunidades guardadas -->
+      <section id="guardados" class="card-section" aria-labelledby="titulo-guardados">
+        <div class="section-header">
+          <div>
+            <h2 id="titulo-guardados">Oportunidades guardadas</h2>
+            <p class="section-desc">Activa alertas para no perder ninguna fecha límite.</p>
+          </div>
+        </div>
+
+        <div class="opportunities-list">
+          <article class="opportunity-card">
+            <div class="opp-header">
+              <span class="countdown-badge urgent">Faltan 3 días</span>
+              <span class="closing-date">Cierra: 10 dic 2026</span>
+            </div>
+            <h3>Practicante de Analítica de Negocio</h3>
+            <p class="company-meta">Grupo Andina Digital · Híbrido · Jornada parcial</p>
+            <p class="req-check">Cumples 4 de 4 requisitos básicos del puesto.</p>
+            <div class="opp-actions">
+              <button
+                type="button"
+                class="btn-secondary btn-remind"
+                aria-pressed="false"
+                data-offer="Practicante de Analítica de Negocio"
+              >
+                Recordarme
+              </button>
+            </div>
+          </article>
+
+          <article class="opportunity-card">
+            <div class="opp-header">
+              <span class="countdown-badge">Faltan 6 días</span>
+              <span class="closing-date">Cierra: 13 dic 2026</span>
+            </div>
+            <h3>Trainee de Desarrollo Web Front-End</h3>
+            <p class="company-meta">NubeSoluciones Tech · Remoto · Primer empleo</p>
+            <p class="req-check">Cumples 3 de 3 requisitos básicos del puesto.</p>
+            <div class="opp-actions">
+              <button
+                type="button"
+                class="btn-secondary btn-remind"
+                aria-pressed="false"
+                data-offer="Trainee de Desarrollo Web Front-End"
+              >
+                Recordarme
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div id="reminder-feedback" class="live-feedback" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <!-- Sección inferior: Postular con tu perfil -->
+    <section id="perfil" class="card-section apply-section" aria-labelledby="titulo-postular">
+      <div class="section-header">
+        <div>
+          <h2 id="titulo-postular">Postular con tu perfil</h2>
+          <p class="section-desc">Tus datos ya están verificados. Envía tu postulación en un solo paso sin duplicados.</p>
+        </div>
+        <span id="badge-postulacion" class="application-status pending" role="status" aria-live="polite">
+          Estado: Lista para enviar
+        </span>
+      </div>
+
+      <form id="form-postulacion" class="apply-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="postulante-nombre">Nombre completo</label>
+            <input
+              type="text"
+              id="postulante-nombre"
+              name="nombre"
+              value="Camila Mendoza Ríos"
+              readonly
+              aria-describedby="ayuda-nombre"
+            >
+            <small id="ayuda-nombre" class="field-hint">Sincronizado con tu perfil universitario.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="postulante-correo">Correo electrónico validado</label>
+            <input
+              type="email"
+              id="postulante-correo"
+              name="correo"
+              value="camila.mendoza@universidad.edu.pe"
+              required
+              aria-describedby="ayuda-correo"
+            >
+            <small id="ayuda-correo" class="field-hint verified-text">Correo verificado para recibir confirmaciones.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="postulante-oferta">Oportunidad seleccionada</label>
+            <select id="postulante-oferta" name="oferta">
+              <option value="Practicante de Analítica de Negocio">Practicante de Analítica de Negocio (Cierra en 3 días)</option>
+              <option value="Trainee de Desarrollo Web Front-End">Trainee de Desarrollo Web Front-End (Cierra en 6 días)</option>
+            </select>
+            <small class="field-hint">Elige la vacante guardada a la que deseas postular.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="postulante-cv">Currículum cargado</label>
+            <div class="cv-box">
+              <input
+                type="text"
+                id="postulante-cv"
+                name="cv"
+                value="CV_Camila_Mendoza_2026.pdf (Actualizado)"
+                readonly
+              >
+            </div>
+            <small class="field-hint">Formato PDF validado (420 KB).</small>
+          </div>
+        </div>
+
+        <div class="apply-footer">
+          <button type="submit" id="btn-enviar-postulacion" class="btn-primary">
+            Enviar postulación
+          </button>
+          <p id="mensaje-confirmacion" class="confirmation-note" role="status" aria-live="polite">
+            Al enviar, bloquearemos reenvíos accidentales para esta vacante.
+          </p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Conecta Empleo</strong> · Plataforma de empleabilidad inclusiva y transparente.</p>
+      <p>Navegación rápida: <a href="index.html">Estudiantes</a> · <a href="profesionales.html">Profesionales</a> · <a href="accesible.html">Vista Accesible</a></p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

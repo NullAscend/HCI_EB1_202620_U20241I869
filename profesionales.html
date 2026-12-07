@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo — Transición de Sector para Profesionales</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand" aria-label="Conecta Empleo - Inicio">
+          <span class="brand-mark" aria-hidden="true">CE</span>
+          <span class="brand-name">Conecta Empleo</span>
+        </a>
+        <nav aria-label="Perfiles de la plataforma" class="segment-nav">
+          <ul class="nav-list">
+            <li><a href="index.html" class="nav-link">Estudiantes</a></li>
+            <li><a href="profesionales.html" class="nav-link active" aria-current="page">Profesionales</a></li>
+            <li><a href="accesible.html" class="nav-link">Vista Accesible</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <nav aria-label="Secciones de mi transición" class="section-nav">
+        <ul class="nav-list">
+          <li><a href="#sectores" class="nav-link">Sectores</a></li>
+          <li><a href="#comparar" class="nav-link">Comparar</a></li>
+          <li><a href="#requisitos" class="nav-link">Requisitos</a></li>
+          <li><a href="#perfil" class="nav-link">Perfil</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container main-content">
+    <section class="welcome-banner" aria-labelledby="saludo-profesional">
+      <div>
+        <p class="eyebrow">Profesionales con experiencia · Cambio de sector</p>
+        <h1 id="saludo-profesional">Andrés, estos sectores encajan con lo que ya sabes</h1>
+        <p class="welcome-subtitle">
+          Ajusta tus habilidades transferibles para recalcular la afinidad al instante, compara condiciones reales y verifica requisitos antes de postular.
+        </p>
+      </div>
+      <div class="status-pill" aria-label="Experiencia base detectada">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>8 años de experiencia transferible</span>
+      </div>
+    </section>
+
+    <!-- Sección 1: Explorador de sectores con IA transparente -->
+    <section id="sectores" class="card-section section-spacer" aria-labelledby="titulo-sectores">
+      <div class="section-header">
+        <div>
+          <h2 id="titulo-sectores">Explorador de sectores compatibles</h2>
+          <p class="section-desc">Activa o desactiva tus habilidades clave. La afinidad se actualiza al momento y puedes auditar qué datos usó la IA.</p>
+        </div>
+        <span class="ai-badge">Sugerido por IA</span>
+      </div>
+
+      <fieldset class="interests-fieldset">
+        <legend class="fieldset-legend">Tus habilidades transferibles (edítalas para recalcular):</legend>
+        <div class="checkbox-group">
+          <label class="checkbox-chip" for="hab-planificacion">
+            <input type="checkbox" id="hab-planificacion" name="habilidades" value="Planificación" checked>
+            <span>Planificación</span>
+          </label>
+          <label class="checkbox-chip" for="hab-comunicacion">
+            <input type="checkbox" id="hab-comunicacion" name="habilidades" value="Comunicación" checked>
+            <span>Comunicación</span>
+          </label>
+          <label class="checkbox-chip" for="hab-liderazgo">
+            <input type="checkbox" id="hab-liderazgo" name="habilidades" value="Liderazgo" checked>
+            <span>Liderazgo</span>
+          </label>
+          <label class="checkbox-chip" for="hab-datos">
+            <input type="checkbox" id="hab-datos" name="habilidades" value="Datos" checked>
+            <span>Datos</span>
+          </label>
+          <label class="checkbox-chip" for="hab-creatividad">
+            <input type="checkbox" id="hab-creatividad" name="habilidades" value="Creatividad">
+            <span>Creatividad</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div id="afinidad-live" class="sr-only" aria-live="polite"></div>
+
+      <div class="sectors-grid">
+        <!-- Sector 1 -->
+        <article class="sector-card" data-sector="producto">
+          <div class="course-top">
+            <span class="tag-category">Tecnología y Producto</span>
+            <span class="ai-tag-inline">Sugerido por IA</span>
+          </div>
+          <h3>Gestión de Productos Digitales (Product Management)</h3>
+
+          <div class="progress-wrapper">
+            <div class="progress-label">
+              <span>Afinidad con tu perfil</span>
+              <span class="progress-value" id="afinidad-text-producto">85%</span>
+            </div>
+            <progress id="afinidad-bar-producto" value="85" max="100" aria-label="Afinidad con Gestión de Productos Digitales: 85%">85%</progress>
+          </div>
+
+          <div class="explain-block">
+            <button
+              type="button"
+              class="btn-link explain-toggle"
+              aria-expanded="false"
+              aria-controls="detalle-sector-producto"
+            >
+              ¿Por qué este sector?
+            </button>
+            <p id="detalle-sector-producto" class="explain-text" hidden>
+              <strong>Datos usados por la IA:</strong> Tu experiencia coordinando equipos y cronogramas coincide con <em>Planificación</em> (30%), <em>Liderazgo</em> (30%) y <em>Comunicación</em> (25%).
+            </p>
+          </div>
+        </article>
+
+        <!-- Sector 2 -->
+        <article class="sector-card" data-sector="analitica">
+          <div class="course-top">
+            <span class="tag-category">Inteligencia de Negocio</span>
+            <span class="ai-tag-inline">Sugerido por IA</span>
+          </div>
+          <h3>Analítica de Operaciones y Estrategia Comercial</h3>
+
+          <div class="progress-wrapper">
+            <div class="progress-label">
+              <span>Afinidad con tu perfil</span>
+              <span class="progress-value" id="afinidad-text-analitica">80%</span>
+            </div>
+            <progress id="afinidad-bar-analitica" value="80" max="100" aria-label="Afinidad con Analítica de Operaciones: 80%">80%</progress>
+          </div>
+
+          <div class="explain-block">
+            <button
+              type="button"
+              class="btn-link explain-toggle"
+              aria-expanded="false"
+              aria-controls="detalle-sector-analitica"
+            >
+              ¿Por qué este sector?
+            </button>
+            <p id="detalle-sector-analitica" class="explain-text" hidden>
+              <strong>Datos usados por la IA:</strong> Cruza tu manejo de indicadores en <em>Datos</em> (40%), estructuración en <em>Planificación</em> (25%) y síntesis ejecutiva en <em>Comunicación</em> (15%).
+            </p>
+          </div>
+        </article>
+
+        <!-- Sector 3 -->
+        <article class="sector-card" data-sector="experiencia">
+          <div class="course-top">
+            <span class="tag-category">Consultoría y Servicio</span>
+            <span class="ai-tag-inline">Sugerido por IA</span>
+          </div>
+          <h3>Diseño de Experiencia de Cliente y Transformación</h3>
+
+          <div class="progress-wrapper">
+            <div class="progress-label">
+              <span>Afinidad con tu perfil</span>
+              <span class="progress-value" id="afinidad-text-experiencia">70%</span>
+            </div>
+            <progress id="afinidad-bar-experiencia" value="70" max="100" aria-label="Afinidad con Diseño de Experiencia de Cliente: 70%">70%</progress>
+          </div>
+
+          <div class="explain-block">
+            <button
+              type="button"
+              class="btn-link explain-toggle"
+              aria-expanded="false"
+              aria-controls="detalle-sector-experiencia"
+            >
+              ¿Por qué este sector?
+            </button>
+            <p id="detalle-sector-experiencia" class="explain-text" hidden>
+              <strong>Datos usados por la IA:</strong> Valora tu trayectoria en <em>Comunicación</em> (30%) y <em>Liderazgo</em> (25%), y aumenta si activas <em>Creatividad</em> (30%).
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección 2: Tabla comparativa de ofertas -->
+    <section id="comparar" class="card-section section-spacer" aria-labelledby="titulo-comparar">
+      <div class="section-header">
+        <div>
+          <h2 id="titulo-comparar">Comparador de oportunidades de transición</h2>
+          <p class="section-desc">Filtra por modalidad o sueldo mínimo y selecciona una oferta para auditar tus requisitos antes de postular.</p>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <div class="form-group">
+          <label for="filtro-modalidad">Modalidad de trabajo</label>
+          <select id="filtro-modalidad" name="filtro-modalidad">
+            <option value="todas">Todas las modalidades</option>
+            <option value="Remoto">Remoto</option>
+            <option value="Híbrido">Híbrido</option>
+            <option value="Presencial">Presencial</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filtro-sueldo">Remuneración mínima mensual (S/)</label>
+          <input
+            type="number"
+            id="filtro-sueldo"
+            name="filtro-sueldo"
+            min="0"
+            step="500"
+            value="4500"
+            placeholder="Ej. 5000"
+          >
+        </div>
+      </div>
+
+      <div class="table-responsive" tabindex="0" role="region" aria-label="Tabla comparativa de puestos">
+        <table class="comparison-table" id="tabla-ofertas">
+          <thead>
+            <tr>
+              <th scope="col">Elegir</th>
+              <th scope="col">Puesto y sector</th>
+              <th scope="col">Remuneración</th>
+              <th scope="col">Modalidad</th>
+              <th scope="col">Beneficios clave</th>
+              <th scope="col">Proyección de crecimiento</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-offer-id="po-digital" data-modality="Híbrido" data-salary="6500" class="is-selected-row">
+              <td>
+                <input
+                  type="radio"
+                  id="sel-po-digital"
+                  name="oferta-elegida"
+                  value="po-digital"
+                  checked
+                  aria-label="Seleccionar Product Owner de Servicios Digitales"
+                >
+              </td>
+              <th scope="row">
+                <label for="sel-po-digital" class="table-role-label">Product Owner de Servicios Digitales</label>
+                <span class="table-subtext">FinTech Andina · Transición guiada</span>
+              </th>
+              <td><strong>S/ 6,500</strong></td>
+              <td>Híbrido (2 días/sem)</td>
+              <td>Mentoría interna, seguro EPS 100%, bono anual</td>
+              <td>Alto: ruta a Product Manager Senior en 18 meses</td>
+            </tr>
+
+            <tr data-offer-id="analista-ops" data-modality="Remoto" data-salary="5800">
+              <td>
+                <input
+                  type="radio"
+                  id="sel-analista-ops"
+                  name="oferta-elegida"
+                  value="analista-ops"
+                  aria-label="Seleccionar Especialista en Analítica de Operaciones"
+                >
+              </td>
+              <th scope="row">
+                <label for="sel-analista-ops" class="table-role-label">Especialista en Analítica de Operaciones</label>
+                <span class="table-subtext">Logística Sur S.A. · Datos y procesos</span>
+              </th>
+              <td><strong>S/ 5,800</strong></td>
+              <td>Remoto</td>
+              <td>Horario flexible, presupuesto de capacitación, 15 sueldos</td>
+              <td>Medio-Alto: liderazgo de célula BI en 2 años</td>
+            </tr>
+
+            <tr data-offer-id="lider-cx" data-modality="Híbrido" data-salary="5200">
+              <td>
+                <input
+                  type="radio"
+                  id="sel-lider-cx"
+                  name="oferta-elegida"
+                  value="lider-cx"
+                  aria-label="Seleccionar Coordinador de Experiencia de Cliente"
+                >
+              </td>
+              <th scope="row">
+                <label for="sel-lider-cx" class="table-role-label">Coordinador de Experiencia de Cliente (CX)</label>
+                <span class="table-subtext">Salud Integral · Consultoría interna</span>
+              </th>
+              <td><strong>S/ 5,200</strong></td>
+              <td>Híbrido (3 días/sem)</td>
+              <td>Plan de salud familiar, días libres por estudio</td>
+              <td>Alto: Jefatura de Transformación de Servicio</td>
+            </tr>
+
+            <tr data-offer-id="gestor-proyectos" data-modality="Presencial" data-salary="7200">
+              <td>
+                <input
+                  type="radio"
+                  id="sel-gestor-proyectos"
+                  name="oferta-elegida"
+                  value="gestor-proyectos"
+                  aria-label="Seleccionar Líder de Proyectos de Transformación"
+                >
+              </td>
+              <th scope="row">
+                <label for="sel-gestor-proyectos" class="table-role-label">Líder de Proyectos de Transformación</label>
+                <span class="table-subtext">Energía Verde Perú · Gestión Ágil</span>
+              </th>
+              <td><strong>S/ 7,200</strong></td>
+              <td>Presencial</td>
+              <td>Utilidades, certificación Scrum financiada, movilidad</td>
+              <td>Alto: Gerencia de Portafolio PMO</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="tabla-vacia-msg" class="empty-state" hidden>
+        Ninguna oferta cumple con ese filtro de modalidad y sueldo mínimo. Reduce el monto mínimo o elige "Todas las modalidades".
+      </p>
+    </section>
+
+    <!-- Sección 3 y 4: Verificación de requisitos + Postulación con autonomía -->
+    <div class="dashboard-grid">
+      <section id="requisitos" class="card-section" aria-labelledby="titulo-requisitos">
+        <div class="section-header">
+          <div>
+            <h2 id="titulo-requisitos">Verificación de requisitos</h2>
+            <p class="section-desc" id="subtitulo-oferta-activa">Oferta elegida: Product Owner de Servicios Digitales</p>
+          </div>
+          <span id="recuento-requisitos" class="status-pill" aria-live="polite">
+            Cumples 3 de 4 requisitos
+          </span>
+        </div>
+
+        <ul id="lista-requisitos" class="requirements-list">
+          <li class="req-item is-met">
+            <span class="req-badge met">Cumples</span>
+            <span>Más de 5 años gestionando equipos multidisciplinarios y plazos.</span>
+          </li>
+          <li class="req-item is-met">
+            <span class="req-badge met">Cumples</span>
+            <span>Experiencia en definición de indicadores clave (KPI) y reportes.</span>
+          </li>
+          <li class="req-item is-met">
+            <span class="req-badge met">Cumples</span>
+            <span>Comunicación directa con clientes internos o partes interesadas.</span>
+          </li>
+          <li class="req-item is-missing">
+            <span class="req-badge missing">No cumples</span>
+            <span>Certificación oficial Scrum Product Owner (CSPO) vigente.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="perfil" class="card-section" aria-labelledby="titulo-perfil-pro">
+        <div class="section-header">
+          <div>
+            <h2 id="titulo-perfil-pro">Postular con tu perfil profesional</h2>
+            <p class="section-desc">Decide con transparencia. Si te falta un requisito, tú eliges si deseas continuar.</p>
+          </div>
+          <span id="estado-postulacion-pro" class="application-status" role="status" aria-live="polite">
+            Estado: Lista para revisar
+          </span>
+        </div>
+
+        <form id="form-postulacion-pro" novalidate>
+          <div class="form-group field-spacer">
+            <label for="pro-nombre">Profesional</label>
+            <input type="text" id="pro-nombre" name="nombre" value="Andrés Villalobos Torres" readonly>
+          </div>
+
+          <div class="form-group field-spacer">
+            <label for="pro-cv">Currículum orientado a transición</label>
+            <input type="text" id="pro-cv" name="cv" value="CV_Andres_Villalobos_Habilidades_2026.pdf" readonly>
+            <small class="field-hint">Destaca logros transferibles en gestión, datos y liderazgo.</small>
+          </div>
+
+          <!-- Aviso preventivo cuando falta algún requisito -->
+          <div id="aviso-requisito-faltante" class="warning-box" role="alert" hidden>
+            <p class="warning-title">Aviso antes de enviar: te falta 1 requisito en esta oferta</p>
+            <p id="texto-requisito-faltante" class="warning-body">
+              No cumples con: Certificación oficial Scrum Product Owner (CSPO) vigente. Muchas empresas valoran tu experiencia equivalente, pero puedes decidir si deseas postular igual.
+            </p>
+            <div class="card-actions">
+              <button type="button" id="btn-postular-igual" class="btn-secondary">
+                Postular de todos modos
+              </button>
+              <button type="button" id="btn-cancelar-envio" class="btn-ghost">
+                Revisar otras ofertas
+              </button>
+            </div>
+          </div>
+
+          <div class="apply-footer">
+            <button type="submit" id="btn-postular-pro" class="btn-primary">
+              Postular
+            </button>
+            <p id="feedback-postulacion-pro" class="confirmation-note" role="status" aria-live="polite">
+              Verificaremos tus requisitos antes de registrar el envío.
+            </p>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Conecta Empleo</strong> · Plataforma de empleabilidad inclusiva y transparente.</p>
+      <p>Navegación rápida: <a href="index.html">Estudiantes</a> · <a href="profesionales.html">Profesionales</a> · <a href="accesible.html">Vista Accesible</a></p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

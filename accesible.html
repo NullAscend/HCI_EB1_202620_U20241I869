@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo — Vista Accesible y Lectura Fácil</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="accessible-view">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand" aria-label="Conecta Empleo - Inicio">
+          <span class="brand-mark" aria-hidden="true">CE</span>
+          <span class="brand-name">Conecta Empleo</span>
+        </a>
+        <nav aria-label="Perfiles de la plataforma" class="segment-nav">
+          <ul class="nav-list">
+            <li><a href="index.html" class="nav-link">Estudiantes</a></li>
+            <li><a href="profesionales.html" class="nav-link">Profesionales</a></li>
+            <li><a href="accesible.html" class="nav-link active" aria-current="page">Vista Accesible</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <nav aria-label="Secciones de la vista accesible" class="section-nav">
+        <ul class="nav-list">
+          <li><a href="#buscar" class="nav-link">Buscar empleo</a></li>
+          <li><a href="#postulaciones" class="nav-link">Mis postulaciones</a></li>
+          <li><a href="#ayuda-privacidad" class="nav-link">Ayuda y privacidad</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Barra de ajustes de accesibilidad persistente -->
+  <section class="a11y-toolbar" aria-label="Ajustes de lectura y accesibilidad">
+    <div class="container a11y-toolbar-inner">
+      <span class="a11y-toolbar-label" id="titulo-ajustes">Ajustes de pantalla:</span>
+      <div class="a11y-controls" role="group" aria-labelledby="titulo-ajustes">
+        <button type="button" id="btn-font-decrease" class="btn-secondary a11y-btn" aria-label="Reducir tamaño de letra">
+          A−
+        </button>
+        <button type="button" id="btn-font-increase" class="btn-secondary a11y-btn" aria-label="Aumentar tamaño de letra">
+          A+
+        </button>
+        <button type="button" id="btn-high-contrast" class="btn-secondary a11y-btn" aria-pressed="false">
+          Alto contraste
+        </button>
+        <button type="button" id="btn-read-aloud" class="btn-secondary a11y-btn" aria-pressed="false">
+          Leer en voz alta
+        </button>
+      </div>
+      <p id="a11y-status" class="a11y-status-text" role="status" aria-live="polite">
+        Tamaño normal. Tus ajustes se guardan automáticamente.
+      </p>
+    </div>
+  </section>
+
+  <main id="contenido-principal" class="container main-content">
+    <!-- Saludo grande -->
+    <section class="welcome-banner a11y-welcome" aria-labelledby="saludo-rosa">
+      <div>
+        <p class="eyebrow">Espacio guiado · Sin prisas y en lenguaje claro</p>
+        <h1 id="saludo-rosa" class="a11y-hero-title">Rosa, busca empleo a tu ritmo</h1>
+        <p class="welcome-subtitle">
+          Usa botones grandes, dicta con tu voz o escribe con calma. Nada se envía sin que tú lo confirmes antes.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3 botones grandes de navegación enfocada -->
+    <nav aria-label="Accesos principales grandes" class="big-actions-grid">
+      <a href="#buscar" class="big-action-card">
+        <span class="big-action-step">Paso 1</span>
+        <span class="big-action-title">Buscar empleo</span>
+        <span class="big-action-desc">Escribe o usa tu voz para ver ofertas claras.</span>
+      </a>
+      <a href="#postulaciones" class="big-action-card">
+        <span class="big-action-step">Paso 2</span>
+        <span class="big-action-title">Mis postulaciones</span>
+        <span class="big-action-desc">Revisa en qué etapa está tu solicitud.</span>
+      </a>
+      <a href="#ayuda-privacidad" class="big-action-card">
+        <span class="big-action-step">Paso 3</span>
+        <span class="big-action-title">Ayuda y privacidad</span>
+        <span class="big-action-desc">Decide quién puede ver tus datos y pide apoyo.</span>
+      </a>
+    </nav>
+
+    <!-- Sección 1: Búsqueda por texto o dictado por voz simulado + Glosario -->
+    <section id="buscar" class="card-section section-spacer" aria-labelledby="titulo-buscar-accesible">
+      <div class="section-header">
+        <div>
+          <h2 id="titulo-buscar-accesible">Buscar empleo por texto o dictado por voz</h2>
+          <p class="section-desc">Puedes escribir lo que buscas o dictarlo. Si usas la voz, primero te mostraremos lo que entendimos para que puedas corregirlo.</p>
+        </div>
+        <div class="voice-toggle-wrap">
+          <label class="checkbox-chip" for="toggle-asistente-voz">
+            <input type="checkbox" id="toggle-asistente-voz" checked>
+            <span>Asistente de voz activo</span>
+          </label>
+        </div>
+      </div>
+
+      <form id="form-busqueda-accesible" class="a11y-search-form" novalidate>
+        <div class="form-group">
+          <label for="campo-busqueda-rosa">¿Qué tipo de trabajo buscas hoy?</label>
+          <div class="search-input-row">
+            <input
+              type="text"
+              id="campo-busqueda-rosa"
+              name="consulta"
+              value="Atención al cliente medio tiempo"
+              placeholder="Ejemplo: recepción, cajera, apoyo administrativo"
+              aria-describedby="ayuda-busqueda-rosa"
+            >
+            <button type="button" id="btn-dictar-voz" class="btn-secondary btn-voice">
+              Dictar por voz
+            </button>
+          </div>
+          <small id="ayuda-busqueda-rosa" class="field-hint">
+            Alternativa de texto siempre disponible. El dictado nunca busca automáticamente sin tu confirmación.
+          </small>
+        </div>
+
+        <!-- Confirmación transparente de la IA de voz antes de buscar -->
+        <div id="panel-entendimos-voz" class="voice-confirm-box" role="region" aria-live="polite" hidden>
+          <p id="texto-entendimos-voz" class="voice-understood-text">
+            Entendimos: «Atención al cliente cerca de mi casa». Puedes corregirlo.
+          </p>
+          <div class="card-actions">
+            <button type="button" id="btn-corregir-texto" class="btn-ghost">
+              Corregir texto
+            </button>
+            <button type="button" id="btn-descartar-voz" class="btn-ghost">
+              Borrar dictado
+            </button>
+          </div>
+        </div>
+
+        <div class="apply-footer">
+          <button type="submit" id="btn-ejecutar-busqueda" class="btn-primary">
+            Buscar empleo
+          </button>
+          <p id="estado-busqueda-rosa" class="confirmation-note" role="status" aria-live="polite">
+            Mostrando 1 oferta clara que coincide con tu búsqueda.
+          </p>
+        </div>
+      </form>
+
+      <!-- Resultado de empleo con glosario en lenguaje claro -->
+      <article id="resultado-empleo-rosa" class="a11y-result-card" aria-labelledby="titulo-oferta-rosa">
+        <div class="course-top">
+          <span class="tag-category">Turno mañana · Cerca de tu distrito</span>
+          <span class="closing-date">Postulación abierta hasta el 18 dic 2026</span>
+        </div>
+        <h3 id="titulo-oferta-rosa">Asistente de Atención y Orientación al Público</h3>
+        <p class="company-meta">Centro Cultural Municipal · Contrato formal · Sin experiencia previa requerida</p>
+
+        <div class="plain-summary">
+          <p><strong>Remuneración mensual:</strong> S/ 1,450 con beneficios de ley.</p>
+          <div class="explain-block">
+            <button
+              type="button"
+              class="btn-link explain-toggle"
+              aria-expanded="false"
+              aria-controls="glosario-remuneracion"
+            >
+              ¿Qué significa «remuneración»?
+            </button>
+            <p id="glosario-remuneracion" class="explain-text" hidden>
+              <strong>En palabras sencillas:</strong> Es el sueldo o pago total en dinero que recibirás cada mes por tu trabajo, antes de descuentos de ley.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button type="button" id="btn-postular-rosa" class="btn-secondary">
+            Postular a este puesto
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Sección 2 y 3: Pasos de la postulación + Privacidad del CV -->
+    <div class="dashboard-grid">
+      <section id="postulaciones" class="card-section" aria-labelledby="titulo-pasos-rosa">
+        <div class="section-header">
+          <div>
+            <h2 id="titulo-pasos-rosa">Mis postulaciones</h2>
+            <p class="section-desc" id="oferta-seguimiento-rosa">Seguimiento de: Asistente de Atención y Orientación al Público</p>
+          </div>
+        </div>
+
+        <ol class="steps-tracker" aria-label="Etapas de tu postulación">
+          <li class="step-item is-done">
+            <span class="step-number" aria-hidden="true">1</span>
+            <div class="step-content">
+              <span class="step-state-label">Completado</span>
+              <strong class="step-title">Recibida</strong>
+              <p class="step-desc">Tu solicitud llegó correctamente el 5 de diciembre.</p>
+            </div>
+          </li>
+
+          <li class="step-item is-current" aria-current="step">
+            <span class="step-number" aria-hidden="true">2</span>
+            <div class="step-content">
+              <span class="step-state-label current-pill">Paso actual</span>
+              <strong class="step-title">En revisión</strong>
+              <p class="step-desc">El equipo está leyendo tus datos. No necesitas enviar nada más.</p>
+            </div>
+          </li>
+
+          <li class="step-item is-upcoming">
+            <span class="step-number" aria-hidden="true">3</span>
+            <div class="step-content">
+              <span class="step-state-label">Siguiente paso</span>
+              <strong class="step-title">Entrevista</strong>
+              <p class="step-desc">Te llamaremos por teléfono si pasas a esta etapa.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="ayuda-privacidad" class="card-section" aria-labelledby="titulo-privacidad-rosa">
+        <div class="section-header">
+          <div>
+            <h2 id="titulo-privacidad-rosa">Ayuda y privacidad de tus datos</h2>
+            <p class="section-desc">Tú decides si las empresas pueden ver tu currículum.</p>
+          </div>
+        </div>
+
+        <div class="privacy-box">
+          <label class="checkbox-chip privacy-checkbox-label" for="check-visibilidad-cv">
+            <input type="checkbox" id="check-visibilidad-cv" checked>
+            <span>Permitir que las empresas vean mi CV</span>
+          </label>
+
+          <p id="estado-privacidad-cv" class="live-feedback" role="status" aria-live="polite">
+            Tu CV está visible solo para empresas verificadas.
+          </p>
+
+          <div class="explain-block">
+            <button
+              type="button"
+              class="btn-link explain-toggle"
+              aria-expanded="false"
+              aria-controls="detalle-quien-ve-datos"
+            >
+              ¿Quién puede ver mis datos?
+            </button>
+            <p id="detalle-quien-ve-datos" class="explain-text" hidden>
+              <strong>Protección de tu información:</strong> Solo las empresas registradas en Conecta Empleo pueden ver tu nombre, distrito y experiencia laboral. Tu número de documento y dirección exacta nunca se muestran en público, y puedes desactivar esta casilla cuando quieras.
+            </p>
+          </div>
+        </div>
+
+        <div class="help-contact-card">
+          <h3>¿Necesitas ayuda paso a paso?</h3>
+          <p class="section-desc">Línea gratuita de orientación laboral: <strong>0800-12345</strong> (lunes a sábado de 8:00 a. m. a 6:00 p. m.).</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Conecta Empleo</strong> · Plataforma de empleabilidad inclusiva y transparente.</p>
+      <p>Navegación rápida: <a href="index.html">Estudiantes</a> · <a href="profesionales.html">Profesionales</a> · <a href="accesible.html">Vista Accesible</a></p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
